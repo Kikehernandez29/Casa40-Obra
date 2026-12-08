@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Casa 40</title>
+<link rel="icon" href="img/logo-had.png">
+<style>
+:root{color-scheme:light;--ink:#1d2024;--soft:#686d73;--line:#e3e2de;--slate:#323e48;--slate2:#26303a;--yellow:#fdb920;--paper:#f3f2ee}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.in{max-width:1200px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+
+/* portada */
+.cover{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(100svh,940px);background:var(--slate);color:#fff}
+.panel{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:calc(28px + env(safe-area-inset-top,0px)) max(4vw,16px) 36px max(5vw,16px,env(safe-area-inset-left,0px))}
+.panel .logo{height:46px;width:auto;align-self:flex-start}
+.title small{display:block;font-size:20px;color:#cfd4d8;margin-bottom:-.06em}
+.title b{display:block;font-size:clamp(150px,19vw,280px);line-height:.82;letter-spacing:-.06em}
+.title p{margin:22px 0 0;font-size:18px;color:#dfe3e6;max-width:22em}
+.now{display:flex;align-items:center;gap:10px;font-size:16px;color:#fff}
+.now i{width:10px;height:10px;border-radius:50%;background:var(--yellow);flex:none}
+.open{display:inline-flex;align-items:center;gap:12px;background:var(--yellow);color:var(--slate2);text-decoration:none;font-weight:700;padding:14px 22px;border-radius:2px;align-self:flex-start}
+.open:hover{background:#ffc93f}
+.stage{position:relative;overflow:hidden;background:var(--slate2)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s}
+.stage img.on{opacity:1}
+.stage span{position:absolute;left:20px;bottom:18px;font-size:14px;color:#fff;background:rgba(20,26,32,.55);padding:4px 10px}
+
+/* índice */
+.index{background:var(--paper);padding:56px 0 72px}
+.index h2{font-size:15px;font-weight:700;color:var(--soft);margin:0 0 14px}
+.index h2+.grid{margin-bottom:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{display:block;position:relative;text-decoration:none;background:#fff;border-radius:3px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.08);transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.wk{aspect-ratio:4/3;color:#fff}
+.wk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wk::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,32,.15) 30%,rgba(20,26,32,.85))}
+.wk .num{position:absolute;top:10px;left:16px;z-index:1;font-size:76px;font-weight:700;line-height:1;letter-spacing:-.05em}
+.wk .meta{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;font-size:15px}
+.wk .meta b{display:block;font-size:19px}
+.wk .tag{position:absolute;top:18px;right:14px;z-index:1;background:var(--yellow);color:var(--slate2);font-size:13px;font-weight:700;padding:3px 9px}
+.wk.empty{background:var(--slate)}
+.wk.empty::after{display:none}
+.doc{padding:20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.doc b{font-size:20px}
+.doc span{font-size:15px;color:var(--soft)}
+.folder{position:relative;height:120px}
+.folder{height:130px}
+.folder img{position:absolute;height:112px;width:auto;aspect-ratio:3/4;object-fit:cover;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.folder.wide img{height:84px;aspect-ratio:4/3}
+.folder img:nth-child(1){left:4%;top:12px;transform:rotate(-6deg)}
+.folder img:nth-child(2){left:26%;top:2px;transform:rotate(3deg)}
+.folder img:nth-child(3){left:48%;top:14px;transform:rotate(8deg)}
+.crew{display:flex;gap:8px;flex-wrap:wrap}
+.crew span{width:52px;height:52px;border-radius:50%;background:var(--slate);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.ctr{display:grid;gap:14px;padding-bottom:64px}
+.ctr a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:3px;text-decoration:none}
+.ctr a:hover{border-color:var(--slate)}
+.ctr .av{width:56px;height:56px;border-radius:50%;background:var(--slate);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.ctr b{font-size:19px;display:block}.ctr small{color:var(--soft);font-size:15px}
+.ctr .go{color:var(--soft);font-size:15px;white-space:nowrap}
+.bars{display:grid;gap:6px}
+.bars div{height:6px;background:#e6e4de;display:flex}
+.bars i{background:var(--slate)}.bars i+i{background:var(--yellow)}
+
+/* vistas */
+.bar{position:sticky;top:0;z-index:5;background:var(--slate);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.bar a,.bar button{color:#fff;text-decoration:none;background:none;border:0;cursor:pointer;padding:8px 4px;font-size:16px;white-space:nowrap}
+.bar a:hover,.bar button:hover{color:var(--yellow)}
+.bar .mid{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.bar .nav{display:flex;gap:14px}
+.bar [aria-disabled=true]{opacity:.35;pointer-events:none}
+.vhead{padding:44px 0 28px}
+.vhead small{color:var(--soft);font-size:16px}
+.vhead h1{font-size:clamp(44px,7vw,84px);line-height:1;margin:6px 0 16px;letter-spacing:-.035em}
+.vhead p{font-size:19px;max-width:38em;margin:0}
+.sums{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:16px;color:var(--soft)}
+.sums b{color:var(--ink);font-size:20px}
+.cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;padding:28px 0 8px;border-top:1px solid var(--line)}
+h3{font-size:14px;font-weight:700;color:var(--soft);margin:0 0 16px}
+.days{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.days li{position:relative;padding:0 0 26px 24px}
+.days li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--slate)}
+.days li:last-child{padding-bottom:4px}
+.days b{display:block;font-size:18px}
+.days span{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+.checks{list-style:none;margin:0 0 34px;padding:0}
+.checks li{padding:10px 0 10px 32px;position:relative;border-bottom:1px solid var(--line)}
+.checks li::before{content:"";position:absolute;left:0;top:13px;width:18px;height:18px;border-radius:50%;border:2px solid var(--yellow);background:linear-gradient(90deg,var(--yellow) 50%,transparent 50%)}
+.checks li.ok::before{background:var(--slate);border-color:var(--slate)}
+.checks small{display:block;color:var(--soft);font-size:14px}
+.botes{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.botes b{font-size:64px;line-height:1;letter-spacing:-.04em}
+.botes+ul{margin:0;padding-left:20px;color:var(--soft);font-size:16px}
+.photos{padding:36px 0 64px}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pg>*{aspect-ratio:1;width:100%;overflow:hidden;background:var(--paper)}
+.pg .big{grid-column:span 2;grid-row:span 2}
+.pg button{padding:0;border:0;cursor:zoom-in}
+.pg img,.pg video{width:100%;height:100%;object-fit:cover}
+.pg video{background:#000}
+.masonry{columns:3 260px;column-gap:10px;padding-bottom:64px}
+.masonry button{display:block;width:100%;padding:0;border:0;background:none;margin:0 0 10px;break-inside:avoid;cursor:zoom-in;text-align:left}
+.masonry small{display:block;font-size:14px;color:var(--soft);padding:6px 0 4px}
+.renders{display:grid;gap:28px;padding-bottom:64px}
+.renders figure{margin:0}.renders img{width:100%}
+.renders figcaption{font-size:15px;color:var(--soft);padding-top:8px}
+.etapa{border-top:1px solid var(--line)}
+.etapa summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:18px 0 16px;cursor:pointer;list-style:none}
+.etapa summary::-webkit-details-marker{display:none}
+.etapa summary b{font-size:18px}
+.etapa summary span{color:var(--soft);font-size:15px;white-space:nowrap}
+.etapa .tr{grid-column:1/-1;height:5px;background:#e6e4de;display:flex}
+.etapa .tr i{background:var(--slate)}.etapa .tr i+i{background:var(--yellow)}
+.etapa ul{list-style:none;padding:0;margin:0 0 22px}
+.etapa li{padding:7px 0 7px 30px;position:relative}
+.etapa li::before{content:"";position:absolute;left:2px;top:12px;width:14px;height:14px;border:1.5px solid #9a9b9d;border-radius:50%}
+.etapa li.go::before{border-color:var(--yellow);background:var(--yellow)}
+.etapa li.ok{color:var(--soft);text-decoration:line-through}
+.etapa li.ok::before{border-color:var(--slate);background:var(--slate)}
+.etapa li small{display:block;font-size:14px;color:var(--soft);text-decoration:none}
+.key{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;color:var(--soft);margin-bottom:20px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.people{list-style:none;padding:0;margin:0 0 64px}
+.people li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.people span{color:var(--soft)}
+footer{background:var(--slate);color:#c3c9ce;font-size:15px}
+footer .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+footer img{height:44px;width:auto}
+#lb{position:fixed;inset:0;z-index:20;background:rgba(15,18,22,.96);display:grid;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top,0px) 10px calc(14px + env(safe-area-inset-bottom,0px))}
+#lb .lt{display:flex;justify-content:space-between;color:#fff}
+#lb .lt button{background:none;border:0;color:#fff;cursor:pointer;padding:14px 8px;font-size:16px}
+#lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;min-height:0}
+#lb p{color:#ddd;text-align:center;margin:10px 0 0;font-size:15px}
+@media(max-width:860px){.cover{grid-template-columns:minmax(0,1fr);min-height:0}.stage{order:-1;aspect-ratio:16/10}.panel{padding-top:28px;gap:28px}.title b{font-size:clamp(140px,44vw,220px)}.cols{grid-template-columns:minmax(0,1fr);gap:36px}.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.people li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:480px){.bar .mid{display:none}.ctr a{grid-template-columns:auto minmax(0,1fr)}.ctr .go{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.stage img{transition:none}.card{transition:none}}
+</style>
+</head>
+<body>
+
+
+<div id="home">
+  <header class="cover">
+    <div class="panel">
+      <img class="logo" src="img/logo-had.png" alt="haddad arquitectura + diseño">
+      <div class="title">
+        <small>Casa</small><b>40</b>
+        <p>Remodelación de vivienda unifamiliar. Registro de obra.</p>
+      </div>
+      <div style="display:grid;gap:22px">
+        <div class="now"><i></i><span id="nowTxt"></span></div>
+        <a class="open" href="#indice">Abrir la carpeta <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-label="Renders del proyecto"></div>
+  </header>
+
+  <main class="index" id="indice"><div class="in">
+    <h2>Semanas de obra</h2>
+    <div class="grid" id="weekCards"></div>
+    <h2>Archivo</h2>
+    <div class="grid" id="docCards"></div>
+  </div></main>
+</div>
+
+<div id="view" hidden>
+  <div class="bar"><div class="in"><a href="#indice">← Índice</a><span class="mid" id="vTitle"></span><span class="nav" id="vNav"></span></div></div>
+  <div class="in" id="vBody"></div>
+</div>
+
+<footer><div class="in"><img src="img/logo-had.png" alt="haddad arquitectura + diseño"><span>Casa 40 · Obra iniciada el 30 de noviembre de 2026</span></div></footer>
+
+<div id="lb" hidden><div class="lt"><span><button id="lbp">← Anterior</button><button id="lbn">Siguiente →</button></span><button id="lbx">Cerrar</button></div><img id="lbi" alt=""><p id="lbt"></p></div>
+
+<script>
+{
+/* ================= DATOS DE LA OBRA ================= */
+const INICIO='2026-11-30';
+const RECESO={desde:'2026-12-21',hasta:'2027-01-03'};
+const RENDERS=[['img/render-01.jpg','Fachada principal'],['img/render-02.jpg','Fachada principal, vista en esquina'],['img/render-03.jpg','Acceso y estacionamiento'],['img/render-04.jpg','Fachada posterior y terraza'],['img/render-05.jpg','Terraza y jardín']];
+
+/* Una entrada por semana (n = número de semana).
+   portada: foto de la tarjeta. jornadas: [{cuando, donde, texto}]
+   partidas: [{id:'etapa.partida', e:'go'|'ok', nota}] lo que avanzó esa semana (la última semana manda)
+   botes: [{dia:'AAAA-MM-DD', hora:'10:00 a. m.'}]. media: fotos {src,t} o video {video,poster,t} */
+const SEMANAS={
+ 1:{portada:'img/obra/s01-01.jpg',
+    resumen:'Desmontaje de todo lo desmontable en la planta alta y arranque de la demolición.',
+    jornadas:[
+      {cuando:'Lunes 30 a miércoles 2',donde:'Planta alta',texto:'Desmontaje de closets, gavetas, armarios, estantes, la escalera y el espejo de la escalera, entre otros elementos de carpintería.'},
+      {cuando:'Jueves 3 y viernes 4',donde:'Planta alta',texto:'Comienza la demolición de paredes según la nueva distribución.'}],
+    partidas:[{id:'1.0',e:'go',nota:'Planta alta desmontada'},{id:'1.3',e:'go',nota:'Iniciada en planta alta'}],
+    media:[{video:'media/s01-desmontaje.mp4',poster:'media/s01-desmontaje.jpg',t:'Recorrido por la carpintería desmontada'},{src:'img/obra/s01-01.jpg',t:'Closets, puertas y gavetas desmontados'}]},
+ 2:{portada:'img/obra/s02-02.jpg',
+    resumen:'Demolición de la planta alta terminada y primer bote de escombros.',
+    jornadas:[
+      {cuando:'Lunes 7 y martes 8',donde:'Planta alta',texto:'Se termina la demolición de todo lo previsto en la planta alta. Recolección y ensacado de escombros.'},
+      {cuando:'Martes 8, 10:00 a. m. aprox.',donde:'Calle',texto:'Sale el primer bote de escombros de la obra.'}],
+    partidas:[{id:'1.3',e:'go',nota:'Planta alta terminada'},{id:'1.4',e:'go',nota:'Primer bote el martes 8'}],
+    botes:[{dia:'2026-12-08',hora:'10:00 a. m. aprox.'}],
+    media:[{src:'img/obra/s02-01.jpg',t:'Planta alta, demolición de paredes'},{src:'img/obra/s02-02.jpg',t:'Planta alta, demolición de paredes'},{src:'img/obra/s02-03.jpg',t:'Planta alta'},{src:'img/obra/s02-04.jpg',t:'Planta alta'},{src:'img/obra/s02-05.jpg',t:'Planta alta, recolección de escombros'},{src:'img/obra/s02-06.jpg',t:'Planta alta, ensacado de escombros'},{src:'img/obra/s02-07.jpg',t:'Primer bote de escombros, martes 8 de diciembre, 10:00 a. m. aprox.'}]}
+};
+
+const ETAPAS=[
+ ['Preliminares',['Permisos de remodelación','Acometida eléctrica provisional de obra','Acometida provisional de agua y baño para el personal','Cerramiento provisional de obra y señalización','Replanteo del proyecto sobre la casa existente']],
+ ['Etapa 1. Desmontaje y demolición',['Desmontaje de carpintería existente: puertas, ventanas, closets, cocina y piezas sanitarias','Desmontaje de instalaciones eléctricas, sanitarias y de aire acondicionado','Picado y retiro de acabados en pisos, paredes y techos','Demolición de paredes según la nueva distribución','Retiro de escombros y desalojo a vertedero autorizado','Inspección estructural después de la demolición']],
+ ['Etapa 2. Estructura y nueva cubierta',['Reparación y refuerzo de elementos estructurales según recálculo','Perfiles metálicos para nivelar las losas de techo inclinadas','Láminas de la nueva cubierta sobre los perfiles','Nuevas vigas y pedestales de refuerzo donde haga falta','Instalaciones eléctricas en los nuevos elementos de concreto','Instalaciones sanitarias en los nuevos elementos de concreto']],
+ ['Etapa 2A. Tanque de agua en la entrada',['Replanteo del tanque','Excavación','Compactación del fondo y piedra picada','Losa de fondo','Paredes del tanque','Losa de techo con bocas de visita','Impermeabilización interior','Tapas sanitarias','Conexión a la red y al equipo de presión constante','Prueba de estanqueidad y puesta en servicio']],
+ ['Etapa 3. Paredes y obra gris',['Paredes nuevas en bloque de arcilla','Puntos de aguas blancas y aguas servidas','Puntos de aguas pluviales en la nueva cubierta','Cajetines eléctricos','Tableros eléctricos y transfer','Frisos','Sobrepisos','Impermeabilización de baños']],
+ ['Etapa 4. Aire acondicionado, techos y pintura de techos',['Ductos de aire acondicionado','Equipos de aire acondicionado','Revisión del cableado antes de cerrar techos','Techos de drywall','Puntos de iluminación en techo y piso','Pasta y fondo en techos y paredes','Pintura final de techos','Equipo de presión constante']],
+ ['Etapa 5. Acabados',['Fachadas','Baños: revestimientos de pared y piso','Monomandos y grupos de ducha','Pintura de estructura metálica expuesta','Pisos de planta alta','Escalera','Pisos de planta baja','Estacionamiento y terrazas']],
+ ['Etapa 6. Carpintería, vidrio y remates',['Cerramientos de vidrio','Puerta principal','Puertas de carpintería','Rejillas de aire acondicionado','Luminarias','Vestier y closets','Cocina','Rodapiés','Planta eléctrica y transferencia','Pintura final de paredes']],
+ ['Etapa 7. Instalaciones finales y mobiliario',['Tomas eléctricas, teléfono, data y TV','Switches de automatización','Programación de escenas de automatización','Piezas y mobiliario de baños','Mobiliario','Limpieza final y entrega']]
+];
+const ANTES=[['img/original/01.jpg','Fachada principal'],['img/original/10.jpg','Fachada principal de frente'],['img/original/15.jpg','Fachada principal, acceso peatonal'],['img/original/02.jpg','Fachada principal desde la esquina'],['img/original/12.jpg','Fachada lateral y jardinera'],['img/original/16.jpg','Fachada lateral'],['img/original/11.jpg','Estacionamiento techado'],['img/original/04.jpg','Acceso vehicular'],['img/original/05.jpg','Sala con techo de madera'],['img/original/06.jpg','Cocina'],['img/original/07.jpg','Cocina hacia el comedor'],['img/original/03.jpg','Patio'],['img/original/13.jpg','Terraza lateral'],['img/original/14.jpg','Área de parrillera'],['img/original/17.jpg','Parrillera y fregadero exterior'],['img/original/08.jpg','Habitación'],['img/original/09.jpg','Habitación con closets']];
+/* contratistas: partidas = ids 'etapa.partida' a su cargo */
+const CONTRATISTAS=[{nombre:'Jesús Zamora',alcance:'Etapa 1. Desmontaje y demolición',partidas:['1.0','1.1','1.2','1.3','1.4']}];
+/* ================= FIN DE DATOS ================= */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const t0=P(INICIO),r0=P(RECESO.desde),r1=P(RECESO.hasta);
+const hoy=new Date();hoy.setHours(0,0,0,0);
+const semHoy=Math.max(1,Math.floor((hoy-t0)/864e5/7)+1);
+const nSem=Math.max(semHoy,...Object.keys(SEMANAS).map(Number));
+const ini=n=>add(t0,(n-1)*7);
+const rango=n=>{const a=ini(n),b=add(a,6);return a.getMonth()===b.getMonth()?`${a.getDate()} al ${b.getDate()} de ${MES[b.getMonth()]}`:`${a.getDate()} de ${MES[a.getMonth()]} al ${b.getDate()} de ${MES[b.getMonth()]}`};
+const receso=n=>ini(n)>=r0&&add(ini(n),6)<=r1;
+const pl=(n,a,b)=>`${n} ${n===1?a:b}`;
+
+/* estado de partidas: la última semana que la menciona manda */
+const ESTADO={};
+Object.keys(SEMANAS).map(Number).sort((a,b)=>a-b).forEach(n=>(SEMANAS[n].partidas||[]).forEach(p=>ESTADO[p.id]={e:p.e,nota:p.nota,sem:n}));
+const total=ETAPAS.reduce((a,e)=>a+e[1].length,0);
+const nOk=Object.values(ESTADO).filter(v=>v.e==='ok').length,nGo=Object.values(ESTADO).filter(v=>v.e==='go').length;
+const botesTot=Object.values(SEMANAS).reduce((a,s)=>a+(s.botes||[]).length,0);
+const ini2=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const nomPartida=id=>{const[e,p]=id.split('.').map(Number);return ETAPAS[e]?.[1][p]||id};
+
+/* portada */
+$('nowTxt').textContent=hoy<t0?'La obra arranca el 30 de noviembre.':receso(semHoy)?'Obra en receso hasta el 3 de enero.':`Semana ${semHoy} de obra en curso`+(botesTot?` · ${pl(botesTot,'bote','botes')} de escombro`:'');
+const st=$('stage');
+st.innerHTML=RENDERS.map((r,i)=>`<img src="${esc(r[0])}" alt="${esc(r[1])}"${i?'':' class="on"'}>`).join('')+'<span id="stCap"></span>';
+let si=0;const stImgs=st.querySelectorAll('img');$('stCap').textContent=RENDERS[0][1];
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{stImgs[si].classList.remove('on');si=(si+1)%RENDERS.length;stImgs[si].classList.add('on');$('stCap').textContent=RENDERS[si][1]},5000);
+
+/* índice */
+let wc='';
+for(let n=nSem;n>=1;n--){
+  const s=SEMANAS[n];
+  if(!s&&receso(n)){if(n===semHoy||!SEMANAS[n+1])wc+=`<div class="card wk empty"><span class="num">${String(n).padStart(2,'0')}</span><div class="meta"><b>Receso de obra</b>21 de diciembre al 3 de enero</div></div>`;continue}
+  const sub=s?[s.botes?.length?pl(s.botes.length,'bote','botes'):'',s.partidas?.length?pl(s.partidas.length,'partida','partidas'):'',s.media?.length?pl(s.media.length,'archivo','archivos'):''].filter(Boolean).join(' · '):'Se actualiza al cierre de cada día';
+  wc+=`<a class="card wk${s?'':' empty'}" href="#semana-${n}">${s?.portada?`<img src="${esc(s.portada)}" alt="">`:''}<span class="num">${String(n).padStart(2,'0')}</span>${n===semHoy?'<span class="tag">Esta semana</span>':''}<div class="meta"><b>${rango(n)}</b>${esc(sub)}</div></a>`;
+}
+$('weekCards').innerHTML=wc;
+const bars=ETAPAS.slice(0,4).map((e,ei)=>{const n=e[1].length,ok=e[1].filter((_,p)=>ESTADO[ei+'.'+p]?.e==='ok').length,go=e[1].filter((_,p)=>ESTADO[ei+'.'+p]?.e==='go').length;return `<div><i style="width:${ok/n*100}%"></i><i style="width:${go/n*100}%"></i></div>`}).join('');
+$('docCards').innerHTML=`
+<a class="card doc" href="#avance"><div class="bars">${bars}</div><div><b>Cómo vamos</b><br><span>${nGo} en curso y ${nOk} terminadas de ${total} partidas</span></div></a>
+<a class="card doc" href="#antes"><div class="folder">${ANTES.slice(0,3).map(a=>`<img src="${esc(a[0])}" alt="">`).join('')}</div><div><b>La casa antes de la obra</b><br><span>${ANTES.length} fotos originales</span></div></a>
+<a class="card doc" href="#proyecto"><div class="folder wide">${RENDERS.slice(0,3).map(r=>`<img src="${esc(r[0])}" alt="" style="aspect-ratio:4/3">`).join('')}</div><div><b>El proyecto</b><br><span>${RENDERS.length} renders</span></div></a>
+<a class="card doc" href="#contratistas"><div class="crew">${CONTRATISTAS.map(c=>`<span>${esc(ini2(c.nombre))}</span>`).join('')}</div><div><b>Contratistas</b><br><span>${pl(CONTRATISTAS.length,'contratista','contratistas')} en obra · toca para ver sus partidas</span></div></a>`;
+
+/* visor de fotos */
+let grp=[],gi=0;
+const shw=()=>{$('lbi').src=grp[gi].src;$('lbi').alt=grp[gi].t;$('lbt').textContent=`${grp[gi].t}  ·  ${gi+1} de ${grp.length}`};
+const openLb=(g,i)=>{grp=g;gi=i;shw();$('lb').hidden=false};
+$('lbx').onclick=()=>$('lb').hidden=true;
+$('lbp').onclick=()=>{gi=(gi-1+grp.length)%grp.length;shw()};
+$('lbn').onclick=()=>{gi=(gi+1)%grp.length;shw()};
+addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')$('lb').hidden=true;if(e.key==='ArrowLeft')$('lbp').click();if(e.key==='ArrowRight')$('lbn').click()});
+const wire=(root,g)=>root.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>openLb(g,+b.dataset.i));
+
+/* vistas */
+const head=(sm,h,p)=>`<div class="vhead"><small>${sm}</small><h1>${h}</h1>${p?`<p>${p}</p>`:''}</div>`;
+function semana(n){
+  const s=SEMANAS[n]||{};const fotos=(s.media||[]).filter(m=>m.src);let k=0;
+  const prev=n>1?`<a href="#semana-${n-1}">← Sem. ${n-1}</a>`:'<a aria-disabled="true">← Sem.</a>';
+  const next=n<nSem?`<a href="#semana-${n+1}">Sem. ${n+1} →</a>`:'<a aria-disabled="true">Sem. →</a>';
+  $('vNav').innerHTML=prev+next;
+  const nb=(s.botes||[]).length;
+  let h=head(`${rango(n)} de ${ini(n).getFullYear()}${n===semHoy?' · esta semana':''}`,`Semana ${n}`,esc(s.resumen||'Todavía no hay registro de esta semana.'));
+  if(s.jornadas||s.partidas){
+    h+=`<div class="sums"><span><b>${nb}</b> ${nb===1?'bote':'botes'} de escombro</span><span><b>${(s.partidas||[]).length}</b> partidas avanzadas</span><span><b>${(s.media||[]).length}</b> fotos y videos</span></div>`;
+    h+=`<div class="cols" style="margin-top:28px"><div><h3>Día a día</h3><ul class="days">${(s.jornadas||[]).map(j=>`<li><span>${esc(j.donde)}</span><b>${esc(j.cuando)}</b>${esc(j.texto)}</li>`).join('')}</ul></div><div>`;
+    if(s.partidas?.length)h+=`<h3>Partidas de la semana</h3><ul class="checks">${s.partidas.map(p=>`<li class="${p.e}">${esc(nomPartida(p.id))}<small>${p.e==='ok'?'Terminada':'En curso'}${p.nota?' · '+esc(p.nota):''}</small></li>`).join('')}</ul>`;
+    h+=`<h3>Botes de escombro</h3><div class="botes"><b>${nb}</b><span>${nb===1?'bote esta semana':'botes esta semana'}</span></div>${nb?`<ul>${s.botes.map(b=>`<li>${esc(DIA[P(b.dia).getDay()]+' '+P(b.dia).getDate()+' · '+b.hora)}</li>`).join('')}</ul>`:''}</div></div>`;
+  }
+  if(s.media?.length)h+=`<div class="photos"><h3>Fotos y videos</h3><div class="pg">${s.media.map((m,j)=>m.video?`<video class="${j===0?'big':''}" src="${esc(m.video)}" poster="${esc(m.poster||'')}" controls muted playsinline preload="none" title="${esc(m.t)}"></video>`:`<button class="${j===0?'big':''}" data-i="${k++}"><img loading="lazy" src="${esc(m.src)}" alt="${esc(m.t)}"></button>`).join('')}</div></div>`;
+  else h+='<div style="height:48px"></div>';
+  $('vBody').innerHTML=h;wire($('vBody'),fotos);return `Semana ${n}`;
+}
+function avance(){
+  $('vNav').innerHTML='';
+  $('vBody').innerHTML=head('Partidas por etapa','Cómo vamos',`${nGo} partidas en curso y ${nOk} terminadas, de ${total}. Toca una etapa para ver el detalle.`)+
+  `<div class="key"><span><i style="background:var(--slate)"></i>Terminada</span><span><i style="background:var(--yellow)"></i>En curso</span><span><i style="border:1.5px solid #9a9b9d"></i>Por hacer</span></div>`+
+  ETAPAS.map((e,ei)=>{const it=e[1].map((t,p)=>({t,s:ESTADO[ei+'.'+p]}));const n=it.length,ok=it.filter(x=>x.s?.e==='ok').length,go=it.filter(x=>x.s?.e==='go').length;
+    return `<details class="etapa"${go?' open':''}><summary><b>${esc(e[0])}</b><span>${ok===n?'Terminada':ok||go?`${ok} de ${n} terminadas${go?`, ${go} en curso`:''}`:`${n} por hacer`}</span><div class="tr"><i style="width:${ok/n*100}%"></i><i style="width:${go/n*100}%"></i></div></summary><ul>${it.map(x=>`<li class="${x.s?.e||''}">${esc(x.t)}${x.s?`<small>${esc(x.s.nota||'')}${x.s.nota?' · ':''}semana ${x.s.sem}</small>`:''}</li>`).join('')}</ul></details>`}).join('')+'<div style="height:64px"></div>';
+  return 'Cómo vamos';
+}
+function antes(){
+  $('vNav').innerHTML='';const g=ANTES.map(a=>({src:a[0],t:a[1]}));
+  $('vBody').innerHTML=head(`${ANTES.length} fotos`,'La casa antes','Así estaba la vivienda antes de empezar la obra. Toca una foto para verla completa.')+`<div class="masonry">${g.map((a,i)=>`<button data-i="${i}"><img src="${esc(a.src)}" alt="${esc(a.t)}"><small>${esc(a.t)}</small></button>`).join('')}</div>`;
+  wire($('vBody'),g);return 'La casa antes';
+}
+function proyecto(){
+  $('vNav').innerHTML='';
+  $('vBody').innerHTML=head('Renders','El proyecto','Cómo va a quedar la Casa 40.')+`<div class="renders">${RENDERS.map(r=>`<figure><img src="${esc(r[0])}" alt="${esc(r[1])}"><figcaption>${esc(r[1])}</figcaption></figure>`).join('')}</div>`;
+  return 'El proyecto';
+}
+const cuenta=ids=>{const ok=ids.filter(i=>ESTADO[i]?.e==='ok').length,go=ids.filter(i=>ESTADO[i]?.e==='go').length;return{ok,go,n:ids.length}};
+function contratistas(){
+  $('vNav').innerHTML='';
+  $('vBody').innerHTML=head('Equipo de obra','Contratistas','Toca un contratista para ver sus partidas y cómo va cada una.')+`<div class="ctr">${CONTRATISTAS.map((c,i)=>{const k=cuenta(c.partidas);return `<a href="#contratista-${i}"><span class="av">${esc(ini2(c.nombre))}</span><span><b>${esc(c.nombre)}</b><small>${esc(c.alcance)}</small></span><span class="go">${k.ok} terminadas · ${k.go} en curso · ${k.n-k.ok-k.go} por hacer →</span></a>`}).join('')}</div>`;
+  return 'Contratistas';
+}
+function contratista(i){
+  const c=CONTRATISTAS[i],k=cuenta(c.partidas);
+  $('vNav').innerHTML='<a href="#contratistas">Todos</a>';
+  $('vBody').innerHTML=head(esc(c.alcance),esc(c.nombre),`${pl(k.n,'partida','partidas')} a su cargo: ${k.ok} terminadas, ${k.go} en curso y ${k.n-k.ok-k.go} por hacer.`)+
+  `<div class="key"><span><i style="background:var(--slate)"></i>Terminada</span><span><i style="background:var(--yellow)"></i>En curso</span><span><i style="border:1.5px solid #9a9b9d"></i>Por hacer</span></div><details class="etapa" open><summary><b>Partidas</b><span>${k.ok} de ${k.n} terminadas</span><div class="tr"><i style="width:${k.ok/k.n*100}%"></i><i style="width:${k.go/k.n*100}%"></i></div></summary><ul>${c.partidas.map(id=>{const s=ESTADO[id];return `<li class="${s?.e||''}">${esc(nomPartida(id))}<small>${s?(s.e==='ok'?'Terminada':'En curso')+(s.nota?' · '+esc(s.nota):'')+' · semana '+s.sem:'Por hacer'}</small></li>`}).join('')}</ul></details><div style="height:64px"></div>`;
+  return c.nombre;
+}
+function route(){
+  const h=location.hash.slice(1);let t=null;const m=h.match(/^semana-(\d+)$/);
+  if(m&&+m[1]>=1&&+m[1]<=nSem)t=semana(+m[1]);else if(h==='avance')t=avance();else if(h==='antes')t=antes();else if(h==='proyecto')t=proyecto();else if(h==='contratistas')t=contratistas();else if(/^contratista-\d+$/.test(h)&&CONTRATISTAS[+h.split('-')[1]])t=contratista(+h.split('-')[1]);
+  $('home').hidden=!!t;$('view').hidden=!t;$('lb').hidden=true;
+  if(t){$('vTitle').textContent=t;scrollTo(0,0)}else if(h==='indice')$('indice').scrollIntoView();else scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+
+</body>
+</html>
