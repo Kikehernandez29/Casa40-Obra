@@ -124,7 +124,8 @@ h3{font-size:14px;font-weight:700;color:var(--soft);margin:0 0 16px}
 .etapa li{padding:7px 0 7px 30px;position:relative}
 .etapa li::before{content:"";position:absolute;left:2px;top:12px;width:14px;height:14px;border:1.5px solid #9a9b9d;border-radius:50%}
 .etapa li.go::before{border-color:var(--yellow);background:var(--yellow)}
-.etapa li.ok{color:var(--soft);text-decoration:line-through}
+.etapa li.ok{color:var(--soft)}
+.etapa li.ok .d{text-decoration:line-through}
 .etapa li.ok::before{border-color:var(--slate);background:var(--slate)}
 .etapa li small{display:block;font-size:14px;color:var(--soft);text-decoration:none}
 .key{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;color:var(--soft);margin-bottom:20px}
@@ -237,7 +238,49 @@ const ANTES=[
  ['img/original/08.jpg','Habitación','Escalera y planta alta'],['img/original/09.jpg','Habitación con closets','Escalera y planta alta']
 ];
 /* contratistas: partidas = ids 'etapa.partida' a su cargo */
-const CONTRATISTAS=[{nombre:'Jesús Zamora',alcance:'Etapa 1. Desmontaje y demolición',partidas:['1.0','1.1','1.2','1.3','1.4']}];
+/* contratistas: grupos de partidas de su presupuesto (sin montos). e: 'ok' terminada, 'go' en curso, vacío por hacer */
+const CONTRATISTAS=[{nombre:'Jesús Zamora',alcance:'Etapa 1. Desmontaje y demolición',fuente:'Presupuesto Etapa 01, Gerencia de Obra',grupos:[
+  {titulo:'Planta de acceso',items:[
+    {cod:'D.01',desc:'Demolición y desmontaje de fachada de acceso a la calle'},
+    {cod:'D.02',desc:'Demolición de jardinera en estacionamiento'},
+    {cod:'D.03',desc:'Demolición de terracota y sobrepiso en estacionamiento'},
+    {cod:'D.04',desc:'Demolición de paredes en estacionamiento'},
+    {cod:'D.05',desc:'Desmontaje de puerta de madera en estacionamiento'},
+    {cod:'D.06',desc:'Demolición de anexo en retiro de frente'},
+    {cod:'D.07',desc:'Desmontaje de machihembrado en puerta principal'},
+    {cod:'D.08',desc:'Demolición de pared en entrada principal'},
+    {cod:'D.09',desc:'Demolición de piso en entrada principal'},
+    {cod:'D.10',desc:'Demolición de baño de visitas'},
+    {cod:'D.11',desc:'Demolición de piso en hall y sala'},
+    {cod:'D.12',desc:'Demolición de paredes de cocina'},
+    {cod:'D.13',desc:'Desmontaje de reja y ventana de cocina'},
+    {cod:'D.14',desc:'Desmontaje de mobiliario de cocina'},
+    {cod:'D.15',desc:'Demolición de terracota y sobrepiso en cocina'},
+    {cod:'D.16',desc:'Demolición de baño de servicio en anexo lindero norte'},
+    {cod:'D.17',desc:'Demolición de terracota y sobrepiso en lavandero'},
+    {cod:'D.18',desc:'Demolición de losa de techo en lindero norte, área de servicio'},
+    {cod:'D.19',desc:'Demolición de pared en área de servicio'},
+    {cod:'D.20',desc:'Demolición de anexo en retiro de fondo'},
+    {cod:'D.21',desc:'Demolición de terracota y sobrepiso en retiro de fondo'},
+    {cod:'D.22',desc:'Demolición de pared de sala'},
+    {cod:'D.23',desc:'Demolición de barra'}]},
+  {titulo:'Planta primera',items:[
+    {cod:'D.24',desc:'Demolición de piso de planta primera',e:'ok',nota:'Planta alta terminada, semana 2'},
+    {cod:'D.25',desc:'Demolición de acabado y pasamanos de escalera',e:'ok',nota:'Planta alta terminada, semana 2'},
+    {cod:'D.26',desc:'Demolición de pared de escalera',e:'ok',nota:'Planta alta terminada, semana 2'},
+    {cod:'D.27',desc:'Demolición de pared de cuarto de estar',e:'ok',nota:'Planta alta terminada, semana 2'},
+    {cod:'D.28',desc:'Demolición de clóset de cuarto de estar',e:'ok',nota:'Planta alta terminada, semana 2'},
+    {cod:'D.29',desc:'Demolición de pared de cuarto 01',e:'ok',nota:'Planta alta terminada, semana 2'},
+    {cod:'D.30',desc:'Demolición de baño de cuarto 01',e:'ok',nota:'Planta alta terminada, semana 2'},
+    {cod:'D.31',desc:'Demolición de pared de pasillo',e:'ok',nota:'Planta alta terminada, semana 2'},
+    {cod:'D.32',desc:'Demolición de pared de cuarto 02',e:'ok',nota:'Planta alta terminada, semana 2'},
+    {cod:'D.33',desc:'Demolición de baño de cuarto 02',e:'ok',nota:'Planta alta terminada, semana 2'},
+    {cod:'D.34',desc:'Demolición de clóset de cuarto 02',e:'ok',nota:'Planta alta terminada, semana 2'},
+    {cod:'D.35',desc:'Demolición de pared de cuarto 02',e:'ok',nota:'Planta alta terminada, semana 2'},
+    {cod:'D.36',desc:'Demolición de clósets de cuarto principal',e:'ok',nota:'Planta alta terminada, semana 2'}]},
+  {titulo:'Acarreo y botes de escombros',items:[
+    {cod:'D.37',desc:'Acarreo y botes de escombros (los viajes se relacionan semanalmente)',e:'go',bote:true}]}
+]}];
 /* ================= FIN DE DATOS ================= */
 
 const $=id=>document.getElementById(id);
@@ -321,7 +364,7 @@ function avance(){
   $('vBody').innerHTML=head('Partidas por etapa','Cómo vamos',`${nGo} partidas en curso y ${nOk} terminadas, de ${total}. Toca una etapa para ver el detalle.`)+
   `<div class="key"><span><i style="background:var(--slate)"></i>Terminada</span><span><i style="background:var(--yellow)"></i>En curso</span><span><i style="border:1.5px solid #9a9b9d"></i>Por hacer</span></div>`+
   ETAPAS.map((e,ei)=>{const it=e[1].map((t,p)=>({t,s:ESTADO[ei+'.'+p]}));const n=it.length,ok=it.filter(x=>x.s?.e==='ok').length,go=it.filter(x=>x.s?.e==='go').length;
-    return `<details class="etapa"${go?' open':''}><summary><b>${esc(e[0])}</b><span>${ok===n?'Terminada':ok||go?`${ok} de ${n} terminadas${go?`, ${go} en curso`:''}`:`${n} por hacer`}</span><div class="tr"><i style="width:${ok/n*100}%"></i><i style="width:${go/n*100}%"></i></div></summary><ul>${it.map(x=>`<li class="${x.s?.e||''}">${esc(x.t)}${x.s?`<small>${esc(x.s.nota||'')}${x.s.nota?' · ':''}semana ${x.s.sem}</small>`:''}</li>`).join('')}</ul></details>`}).join('')+'<div style="height:64px"></div>';
+    return `<details class="etapa"${go?' open':''}><summary><b>${esc(e[0])}</b><span>${ok===n?'Terminada':ok||go?`${ok} de ${n} terminadas${go?`, ${go} en curso`:''}`:`${n} por hacer`}</span><div class="tr"><i style="width:${ok/n*100}%"></i><i style="width:${go/n*100}%"></i></div></summary><ul>${it.map(x=>`<li class="${x.s?.e||''}"><span class="d">${esc(x.t)}</span>${x.s?`<small>${esc(x.s.nota||'')}${x.s.nota?' · ':''}semana ${x.s.sem}</small>`:''}</li>`).join('')}</ul></details>`}).join('')+'<div style="height:64px"></div>';
   return 'Cómo vamos';
 }
 function antes(){
@@ -337,17 +380,20 @@ function proyecto(){
   $('vBody').innerHTML=head('Renders','El proyecto','Cómo va a quedar la Casa 40.')+`<div class="renders">${RENDERS.map(r=>`<figure><img src="${esc(r[0])}" alt="${esc(r[1])}"><figcaption>${esc(r[1])}</figcaption></figure>`).join('')}</div>`;
   return 'El proyecto';
 }
-const cuenta=ids=>{const ok=ids.filter(i=>ESTADO[i]?.e==='ok').length,go=ids.filter(i=>ESTADO[i]?.e==='go').length;return{ok,go,n:ids.length}};
+const itemsDe=c=>c.grupos.flatMap(g=>g.items);
+const cuenta=c=>{const it=itemsDe(c),ok=it.filter(x=>x.e==='ok').length,go=it.filter(x=>x.e==='go').length;return{ok,go,n:it.length}};
 function contratistas(){
   $('vNav').innerHTML='';
-  $('vBody').innerHTML=head('Equipo de obra','Contratistas','Toca un contratista para ver sus partidas y cómo va cada una.')+`<div class="ctr">${CONTRATISTAS.map((c,i)=>{const k=cuenta(c.partidas);return `<a href="#contratista-${i}"><span class="av">${esc(ini2(c.nombre))}</span><span><b>${esc(c.nombre)}</b><small>${esc(c.alcance)}</small></span><span class="go">${k.ok} terminadas · ${k.go} en curso · ${k.n-k.ok-k.go} por hacer →</span></a>`}).join('')}</div>`;
+  $('vBody').innerHTML=head('Equipo de obra','Contratistas','Toca un contratista para ver sus partidas y cómo va cada una.')+`<div class="ctr">${CONTRATISTAS.map((c,i)=>{const k=cuenta(c);return `<a href="#contratista-${i}"><span class="av">${esc(ini2(c.nombre))}</span><span><b>${esc(c.nombre)}</b><small>${esc(c.alcance)} · ${pl(k.n,'partida','partidas')}</small></span><span class="go">${k.ok} terminadas · ${k.go} en curso · ${k.n-k.ok-k.go} por hacer →</span></a>`}).join('')}</div>`;
   return 'Contratistas';
 }
 function contratista(i){
-  const c=CONTRATISTAS[i],k=cuenta(c.partidas);
+  const c=CONTRATISTAS[i],k=cuenta(c);
   $('vNav').innerHTML='<a href="#contratistas">Todos</a>';
-  $('vBody').innerHTML=head(esc(c.alcance),esc(c.nombre),`${pl(k.n,'partida','partidas')} a su cargo: ${k.ok} terminadas, ${k.go} en curso y ${k.n-k.ok-k.go} por hacer.`)+
-  `<div class="key"><span><i style="background:var(--slate)"></i>Terminada</span><span><i style="background:var(--yellow)"></i>En curso</span><span><i style="border:1.5px solid #9a9b9d"></i>Por hacer</span></div><details class="etapa" open><summary><b>Partidas</b><span>${k.ok} de ${k.n} terminadas</span><div class="tr"><i style="width:${k.ok/k.n*100}%"></i><i style="width:${k.go/k.n*100}%"></i></div></summary><ul>${c.partidas.map(id=>{const s=ESTADO[id];return `<li class="${s?.e||''}">${esc(nomPartida(id))}<small>${s?(s.e==='ok'?'Terminada':'En curso')+(s.nota?' · '+esc(s.nota):'')+' · semana '+s.sem:'Por hacer'}</small></li>`}).join('')}</ul></details><div style="height:64px"></div>`;
+  $('vBody').innerHTML=head(esc(c.alcance)+(c.fuente?' · '+esc(c.fuente):''),esc(c.nombre),`${pl(k.n,'partida','partidas')} a su cargo: ${k.ok} terminadas, ${k.go} en curso y ${k.n-k.ok-k.go} por hacer.`)+
+  `<div class="key"><span><i style="background:var(--slate)"></i>Terminada</span><span><i style="background:var(--yellow)"></i>En curso</span><span><i style="border:1.5px solid #9a9b9d"></i>Por hacer</span></div>`+
+  c.grupos.map(g=>{const n=g.items.length,ok=g.items.filter(x=>x.e==='ok').length,go=g.items.filter(x=>x.e==='go').length;
+    return `<details class="etapa" open><summary><b>${esc(g.titulo)}</b><span>${ok===n?'Terminada':`${ok} de ${n} terminadas${go?`, ${go} en curso`:''}`}</span><div class="tr"><i style="width:${ok/n*100}%"></i><i style="width:${go/n*100}%"></i></div></summary><ul>${g.items.map(x=>`<li class="${x.e||''}"><b style="font-weight:700;margin-right:8px">${esc(x.cod)}</b><span class="d">${esc(x.desc)}</span><small>${x.e==='ok'?'Terminada':x.e==='go'?'En curso':'Por hacer'}${x.nota?' · '+esc(x.nota):''}${x.bote?` · ${pl(botesTot,'bote','botes')} hasta hoy`:''}</small></li>`).join('')}</ul></details>`}).join('')+'<div style="height:64px"></div>';
   return c.nombre;
 }
 function route(){
