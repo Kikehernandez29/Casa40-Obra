@@ -221,7 +221,20 @@ const ETAPAS=[
  ['Etapa 6. Carpintería, vidrio y remates',['Cerramientos de vidrio','Puerta principal','Puertas de carpintería','Rejillas de aire acondicionado','Luminarias','Vestier y closets','Cocina','Rodapiés','Planta eléctrica y transferencia','Pintura final de paredes']],
  ['Etapa 7. Instalaciones finales y mobiliario',['Tomas eléctricas, teléfono, data y TV','Switches de automatización','Programación de escenas de automatización','Piezas y mobiliario de baños','Mobiliario','Limpieza final y entrega']]
 ];
-const ANTES=[['img/original/01.jpg','Fachada principal'],['img/original/10.jpg','Fachada principal de frente'],['img/original/15.jpg','Fachada principal, acceso peatonal'],['img/original/02.jpg','Fachada principal desde la esquina'],['img/original/12.jpg','Fachada lateral y jardinera'],['img/original/16.jpg','Fachada lateral'],['img/original/11.jpg','Estacionamiento techado'],['img/original/04.jpg','Acceso vehicular'],['img/original/05.jpg','Sala con techo de madera'],['img/original/06.jpg','Cocina'],['img/original/07.jpg','Cocina hacia el comedor'],['img/original/03.jpg','Patio'],['img/original/13.jpg','Terraza lateral'],['img/original/14.jpg','Área de parrillera'],['img/original/17.jpg','Parrillera y fregadero exterior'],['img/original/08.jpg','Habitación'],['img/original/09.jpg','Habitación con closets']];
+/* ANTES: [foto, descripción, zona] */
+const ANTES=[
+ ['img/original/01.jpg','Fachada principal','Fachadas y exteriores'],['img/original/10.jpg','Fachada principal de frente','Fachadas y exteriores'],['img/original/15.jpg','Fachada principal, acceso peatonal','Fachadas y exteriores'],['img/original/02.jpg','Fachada principal desde la esquina','Fachadas y exteriores'],
+ ['img/original/12.jpg','Fachada lateral y jardinera','Fachadas y exteriores'],['img/original/16.jpg','Fachada lateral','Fachadas y exteriores'],['img/original/28.jpg','Patio lateral','Fachadas y exteriores'],['img/original/18.jpg','Patio lateral y jardinera','Fachadas y exteriores'],['img/original/25.jpg','Fachada lateral hacia el patio','Fachadas y exteriores'],
+ ['img/original/19.jpg','Fachada interna y puerta de servicio','Fachadas y exteriores'],['img/original/24.jpg','Fachada interna, puerta de servicio','Fachadas y exteriores'],['img/original/21.jpg','Fachada interna, ventanas de planta alta','Fachadas y exteriores'],
+ ['img/original/22.jpg','Fachada hacia el patio','Fachadas y exteriores'],['img/original/30.jpg','Fachada hacia el patio, alero y ventanas','Fachadas y exteriores'],['img/original/32.jpg','Alero y ventanas de planta alta','Fachadas y exteriores'],['img/original/35.jpg','Alero y antena','Fachadas y exteriores'],
+ ['img/original/11.jpg','Estacionamiento techado','Fachadas y exteriores'],['img/original/29.jpg','Pasillo lateral y estacionamiento techado','Fachadas y exteriores'],['img/original/04.jpg','Acceso vehicular','Fachadas y exteriores'],
+ ['img/original/03.jpg','Patio','Fachadas y exteriores'],['img/original/23.jpg','Patio y anexo','Fachadas y exteriores'],['img/original/26.jpg','Muro perimetral del patio','Fachadas y exteriores'],['img/original/13.jpg','Terraza lateral','Fachadas y exteriores'],
+ ['img/original/14.jpg','Área de parrillera','Fachadas y exteriores'],['img/original/17.jpg','Parrillera y fregadero exterior','Fachadas y exteriores'],
+ ['img/original/05.jpg','Sala con techo de madera','Planta baja'],['img/original/27.jpg','Sala con techo de madera, vista hacia el bar','Planta baja'],['img/original/31.jpg','Sala de estar','Planta baja'],
+ ['img/original/06.jpg','Cocina','Planta baja'],['img/original/07.jpg','Cocina hacia el comedor','Planta baja'],['img/original/33.jpg','Estudio con vista al patio','Planta baja'],['img/original/37.jpg','Estudio, vista hacia el patio','Planta baja'],
+ ['img/original/20.jpg','Escalera hacia la planta alta','Escalera y planta alta'],['img/original/34.jpg','Escalera vista desde la planta alta','Escalera y planta alta'],['img/original/36.jpg','Estar de planta alta con biblioteca','Escalera y planta alta'],
+ ['img/original/08.jpg','Habitación','Escalera y planta alta'],['img/original/09.jpg','Habitación con closets','Escalera y planta alta']
+];
 /* contratistas: partidas = ids 'etapa.partida' a su cargo */
 const CONTRATISTAS=[{nombre:'Jesús Zamora',alcance:'Etapa 1. Desmontaje y demolición',partidas:['1.0','1.1','1.2','1.3','1.4']}];
 /* ================= FIN DE DATOS ================= */
@@ -311,8 +324,11 @@ function avance(){
   return 'Cómo vamos';
 }
 function antes(){
-  $('vNav').innerHTML='';const g=ANTES.map(a=>({src:a[0],t:a[1]}));
-  $('vBody').innerHTML=head(`${ANTES.length} fotos`,'La casa antes','Así estaba la vivienda antes de empezar la obra. Toca una foto para verla completa.')+`<div class="masonry">${g.map((a,i)=>`<button data-i="${i}"><img src="${esc(a.src)}" alt="${esc(a.t)}"><small>${esc(a.t)}</small></button>`).join('')}</div>`;
+  $('vNav').innerHTML='';const g=ANTES.map(a=>({src:a[0],t:a[1],z:a[2]}));const zonas=[...new Set(g.map(x=>x.z))];
+  $('vBody').innerHTML=head(`${ANTES.length} fotos`,'La casa antes','Así estaba la vivienda antes de empezar la obra, por zonas. Toca una foto para verla completa.')+
+  `<p class="sums" style="margin:-8px 0 26px">${zonas.map(z=>`<a href="#antes" data-z="${esc(z)}" style="color:var(--ink)">${esc(z)} (${g.filter(x=>x.z===z).length})</a>`).join('')}</p>`+
+  zonas.map(z=>`<h3 id="z-${esc(z.replace(/\W+/g,'-'))}" style="font-size:20px;color:var(--ink);margin:10px 0 14px">${esc(z)}</h3><div class="masonry" style="padding-bottom:36px">${g.map((a,i)=>a.z!==z?'':`<button data-i="${i}"><img loading="lazy" src="${esc(a.src)}" alt="${esc(a.t)}"><small>${esc(a.t)}</small></button>`).join('')}</div>`).join('');
+  $('vBody').querySelectorAll('a[data-z]').forEach(l=>l.onclick=e=>{e.preventDefault();document.getElementById('z-'+l.dataset.z.replace(/\W+/g,'-')).scrollIntoView({behavior:'smooth'})});
   wire($('vBody'),g);return 'La casa antes';
 }
 function proyecto(){
