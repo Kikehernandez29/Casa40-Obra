@@ -240,8 +240,8 @@ const ANTES=[
  ['img/original/20.jpg','Escalera hacia la planta alta','Escalera y planta alta'],['img/original/34.jpg','Escalera vista desde la planta alta','Escalera y planta alta'],['img/original/36.jpg','Estar de planta alta con biblioteca','Escalera y planta alta'],
  ['img/original/08.jpg','Habitación','Escalera y planta alta'],['img/original/09.jpg','Habitación con closets','Escalera y planta alta']
 ];
-/* contratistas: partidas = ids 'etapa.partida' a su cargo */
-/* contratistas: grupos de partidas de su presupuesto (sin montos). e: 'ok' terminada, 'go' en curso, vacío por hacer */
+/* contratistas: grupos de partidas de su presupuesto (sin montos). e: 'ok' terminada, 'go' en curso, vacío por hacer.
+   Se mantiene igual al Google Sheet "Casa 40 - Control de partidas" (hoja Partidas): Terminada = ok, En curso = go, Por hacer = vacío. */
 const CONTRATISTAS=[{nombre:'Jesús Zamora',alcance:'Etapa 1. Desmontaje y demolición',fuente:'Presupuesto Etapa 01, Gerencia de Obra',grupos:[
   {titulo:'Planta de acceso',items:[
     {cod:'D.01',desc:'Demolición y desmontaje de fachada de acceso a la calle'},
@@ -282,7 +282,7 @@ const CONTRATISTAS=[{nombre:'Jesús Zamora',alcance:'Etapa 1. Desmontaje y demol
     {cod:'D.35',desc:'Demolición de pared de cuarto 02',e:'ok',nota:'Semana 2'},
     {cod:'D.36',desc:'Demolición de clósets de cuarto principal',e:'ok',nota:'Semana 2'}]},
   {titulo:'Acarreo y botes de escombros',items:[
-    {cod:'D.37',desc:'Acarreo y botes de escombros (los viajes se relacionan semanalmente)',e:'go',bote:true}]}
+    {cod:'D.37',desc:'Acarreo y botes de escombros',e:'go',nota:'Los viajes se relacionan semanalmente',bote:true}]}
 ]}];
 /* ================= FIN DE DATOS ================= */
 
