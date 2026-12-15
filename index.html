@@ -141,6 +141,19 @@ footer img{height:44px;width:auto}
 #lb .lt button{background:none;border:0;color:#fff;cursor:pointer;padding:14px 8px;font-size:16px}
 #lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;min-height:0}
 #lb p{color:#ddd;text-align:center;margin:10px 0 0;font-size:15px}
+#lb .lt a{color:var(--yellow);text-decoration:none;padding:14px 8px;font-size:16px;font-weight:700}
+.dl{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--slate);color:var(--slate);border-radius:2px;padding:8px 14px;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.dl:hover{background:var(--slate);color:#fff}
+.dl[disabled]{opacity:.5;pointer-events:none}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.phead h3{margin:0}
+.docs{list-style:none;padding:0;margin:0 0 64px}
+.docs li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.docs .th{width:72px;height:72px;background:var(--paper);display:grid;place-items:center;overflow:hidden;font-weight:700;color:var(--soft);font-size:14px}
+.docs .th img{width:100%;height:100%;object-fit:cover}
+.docs b{display:block}.docs small{color:var(--soft);font-size:14px}
+.docs .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:600px){.docs li{grid-template-columns:56px minmax(0,1fr)}.docs .th{width:56px;height:56px}.docs .acts{grid-column:1/-1;justify-content:flex-start}}
 @media(max-width:860px){.cover{grid-template-columns:minmax(0,1fr);min-height:0}.stage{order:-1;aspect-ratio:16/10}.panel{padding-top:28px;gap:28px}.title b{font-size:clamp(140px,44vw,220px)}.cols{grid-template-columns:minmax(0,1fr);gap:36px}.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.people li{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:480px){.bar .mid{display:none}.ctr a{grid-template-columns:auto minmax(0,1fr)}.ctr .go{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.stage img{transition:none}.card{transition:none}}
@@ -180,7 +193,7 @@ footer img{height:44px;width:auto}
 
 <footer><div class="in"><img src="img/logo-had.png" alt="haddad arquitectura + diseño"><span>Casa 40 · Obra iniciada el 30 de noviembre de 2026</span></div></footer>
 
-<div id="lb" hidden><div class="lt"><span><button id="lbp">← Anterior</button><button id="lbn">Siguiente →</button></span><button id="lbx">Cerrar</button></div><img id="lbi" alt=""><p id="lbt"></p></div>
+<div id="lb" hidden><div class="lt"><span><button id="lbp">← Anterior</button><button id="lbn">Siguiente →</button></span><span><a id="lbd" href="#" download>Descargar</a><button id="lbx">Cerrar</button></span></div><img id="lbi" alt=""><p id="lbt"></p></div>
 
 <script>
 {
@@ -307,6 +320,9 @@ const CONTRATISTAS=[{nombre:'Jesús Zamora',alcance:'Etapa 1. Desmontaje y demol
   {titulo:'Acarreo y botes de escombros',items:[
     {cod:'D.37',desc:'Acarreo y botes de escombros',e:'go',nota:'Los viajes se relacionan semanalmente',bote:true}]}
 ]}];
+/* DOCUMENTOS: archivos sueltos para descargar (PDF, etc.): {pdf:'docs/nombre.pdf', t:'descripción', fecha:'AAAA-MM-DD'}.
+   Las fotos de la bitácora cuyo texto empieza por "Factura" (o que llevan doc:true) también salen en Documentos. */
+const DOCUMENTOS=[];
 /* ================= FIN DE DATOS ================= */
 
 const $=id=>document.getElementById(id);
@@ -333,6 +349,20 @@ const botesTot=Object.values(SEMANAS).reduce((a,s)=>a+(s.botes||[]).length,0);
 const ini2=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const nomPartida=id=>{for(const e of ETAPAS)for(const x of e[1])if(x.id===id)return x.t;return id};
 
+/* descargas */
+const fname=m=>{const src=m.src||m.video||m.pdf||'';const ext=(src.match(/\.[a-z0-9]+$/i)||[''])[0];const base=String(m.t||'archivo').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9 ._-]+/g,' ').replace(/\s+/g,' ').trim().slice(0,80)||'archivo';return 'Casa 40 - '+base+ext};
+let jsz=null;
+const loadZip=()=>jsz||(jsz=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=()=>ok(window.JSZip);sc.onerror=ko;document.head.appendChild(sc)}));
+async function zipAll(btn,items,name){
+  const txt=btn.textContent;btn.disabled=true;
+  try{const JSZip=await loadZip();const z=new JSZip();const used={};let i=0;
+    for(const m of items){i++;btn.textContent=`Preparando ${i} de ${items.length}…`;const src=m.src||m.video||m.pdf;let f=fname(m);if(used[f]){used[f]++;f=f.replace(/(\.[a-z0-9]+)?$/i,` (${used[f]})$1`)}else used[f]=1;
+      const r=await fetch(src);if(r.ok)z.file(f,await r.blob())}
+    btn.textContent='Comprimiendo…';const blob=await z.generateAsync({type:'blob'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.zip';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);btn.textContent=txt}
+  catch(e){btn.textContent='No se pudo descargar, intenta de nuevo'}
+  btn.disabled=false}
+const esDoc=m=>m.doc||/^factura/i.test(m.t||'');
 /* portada */
 $('nowTxt').textContent=hoy<t0?'La obra arranca el 30 de noviembre.':receso(semHoy)?'Obra en receso hasta el 3 de enero.':`Semana ${semHoy} de obra en curso`+(botesTot?` · ${pl(botesTot,'bote','botes')} de escombro`:'');
 const st=$('stage');
@@ -354,11 +384,12 @@ $('docCards').innerHTML=`
 <a class="card doc" href="#avance"><div class="bars">${bars}</div><div><b>Cómo vamos</b><br><span>${nGo} en curso y ${nOk} terminadas de ${total} partidas</span></div></a>
 <a class="card doc" href="#antes"><div class="folder">${ANTES.slice(0,3).map(a=>`<img src="${esc(a[0])}" alt="">`).join('')}</div><div><b>La casa antes de la obra</b><br><span>${ANTES.length} fotos originales</span></div></a>
 <a class="card doc" href="#proyecto"><div class="folder wide">${RENDERS.slice(0,3).map(r=>`<img src="${esc(r[0])}" alt="" style="aspect-ratio:4/3">`).join('')}</div><div><b>El proyecto</b><br><span>${RENDERS.length} renders</span></div></a>
+<a class="card doc" href="#documentos">${(()=>{const L=listaDocs().filter(d=>d.src).slice(0,3);return L.length?`<div class="folder">${L.map(d=>`<img src="${esc(d.src)}" alt="">`).join('')}</div>`:'<div style="font-size:52px;font-weight:700;line-height:1">0</div>'})()}<div><b>Documentos</b><br><span>${pl(listaDocs().length,'factura o documento','facturas y documentos')} para ver y descargar</span></div></a>
 <a class="card doc" href="#contratistas"><div class="crew">${CONTRATISTAS.map(c=>`<span>${esc(ini2(c.nombre))}</span>`).join('')}</div><div><b>Contratistas</b><br><span>${pl(CONTRATISTAS.length,'contratista','contratistas')} en obra · toca para ver sus partidas</span></div></a>`;
 
 /* visor de fotos */
 let grp=[],gi=0;
-const shw=()=>{$('lbi').src=grp[gi].src;$('lbi').alt=grp[gi].t;$('lbt').textContent=`${grp[gi].t}  ·  ${gi+1} de ${grp.length}`};
+const shw=()=>{$('lbi').src=grp[gi].src;$('lbi').alt=grp[gi].t;$('lbd').href=grp[gi].src;$('lbd').download=fname(grp[gi]);$('lbt').textContent=`${grp[gi].t}  ·  ${gi+1} de ${grp.length}`};
 const openLb=(g,i)=>{grp=g;gi=i;shw();$('lb').hidden=false};
 $('lbx').onclick=()=>$('lb').hidden=true;
 $('lbp').onclick=()=>{gi=(gi-1+grp.length)%grp.length;shw()};
@@ -381,9 +412,9 @@ function semana(n){
     if(s.partidas?.length)h+=`<h3>Partidas de la semana</h3><ul class="checks">${s.partidas.map(p=>`<li class="${p.e}">${esc(nomPartida(p.id))}<small>${p.e==='ok'?'Terminada':'En curso'}${p.nota?' · '+esc(p.nota):''}</small></li>`).join('')}</ul>`;
     h+=`<h3>Botes de escombro</h3><div class="botes"><b>${nb}</b><span>${nb===1?'bote esta semana':'botes esta semana'}</span></div>${nb?`<ul>${s.botes.map(b=>`<li>${esc(DIA[P(b.dia).getDay()]+' '+P(b.dia).getDate()+' · '+b.hora)}</li>`).join('')}</ul>`:''}</div></div>`;
   }
-  if(s.media?.length)h+=`<div class="photos"><h3>Fotos y videos</h3><div class="pg">${s.media.map((m,j)=>m.video?`<video class="${j===0?'big':''}" src="${esc(m.video)}" poster="${esc(m.poster||'')}" controls muted playsinline preload="none" title="${esc(m.t)}"></video>`:`<button class="${j===0?'big':''}" data-i="${k++}"><img loading="lazy" src="${esc(m.src)}" alt="${esc(m.t)}"></button>`).join('')}</div></div>`;
+  if(s.media?.length)h+=`<div class="photos"><div class="phead"><h3>Fotos y videos</h3><button class="dl" id="zipw">Descargar todo (.zip)</button></div><div class="pg">${s.media.map((m,j)=>m.video?`<video class="${j===0?'big':''}" src="${esc(m.video)}" poster="${esc(m.poster||'')}" controls muted playsinline preload="none" title="${esc(m.t)}"></video>`:`<button class="${j===0?'big':''}" data-i="${k++}"><img loading="lazy" src="${esc(m.src)}" alt="${esc(m.t)}"></button>`).join('')}</div></div>`;
   else h+='<div style="height:48px"></div>';
-  $('vBody').innerHTML=h;wire($('vBody'),fotos);return `Semana ${n}`;
+  $('vBody').innerHTML=h;wire($('vBody'),fotos);const zb=$('zipw');if(zb)zb.onclick=()=>zipAll(zb,s.media,`Casa 40 - Semana ${n}`);return `Semana ${n}`;
 }
 function avance(){
   $('vNav').innerHTML='';
@@ -396,10 +427,21 @@ function avance(){
 function antes(){
   $('vNav').innerHTML='';const g=ANTES.map(a=>({src:a[0],t:a[1],z:a[2]}));const zonas=[...new Set(g.map(x=>x.z))];
   $('vBody').innerHTML=head(`${ANTES.length} fotos`,'La casa antes','Así estaba la vivienda antes de empezar la obra, por zonas. Toca una foto para verla completa.')+
-  `<p class="sums" style="margin:-8px 0 26px">${zonas.map(z=>`<a href="#antes" data-z="${esc(z)}" style="color:var(--ink)">${esc(z)} (${g.filter(x=>x.z===z).length})</a>`).join('')}</p>`+
+  `<div class="phead"><span></span><button class="dl" id="zipa">Descargar todas (.zip)</button></div><p class="sums" style="margin:-8px 0 26px">${zonas.map(z=>`<a href="#antes" data-z="${esc(z)}" style="color:var(--ink)">${esc(z)} (${g.filter(x=>x.z===z).length})</a>`).join('')}</p>`+
   zonas.map(z=>`<h3 id="z-${esc(z.replace(/\W+/g,'-'))}" style="font-size:20px;color:var(--ink);margin:10px 0 14px">${esc(z)}</h3><div class="masonry" style="padding-bottom:36px">${g.map((a,i)=>a.z!==z?'':`<button data-i="${i}"><img loading="lazy" src="${esc(a.src)}" alt="${esc(a.t)}"><small>${esc(a.t)}</small></button>`).join('')}</div>`).join('');
   $('vBody').querySelectorAll('a[data-z]').forEach(l=>l.onclick=e=>{e.preventDefault();document.getElementById('z-'+l.dataset.z.replace(/\W+/g,'-')).scrollIntoView({behavior:'smooth'})});
-  wire($('vBody'),g);return 'La casa antes';
+  wire($('vBody'),g);const zb=$('zipa');zb.onclick=()=>zipAll(zb,g,'Casa 40 - La casa antes');return 'La casa antes';
+}
+function listaDocs(){
+  const out=[];
+  Object.keys(SEMANAS).map(Number).sort((a,b)=>b-a).forEach(n=>(SEMANAS[n].media||[]).forEach(m=>{if(m.src&&esDoc(m))out.push({...m,sem:n})}));
+  DOCUMENTOS.forEach(d=>out.push({...d,sem:d.fecha?Math.max(1,Math.floor((P(d.fecha)-t0)/864e5/7)+1):null}));
+  return out}
+function documentos(){
+  $('vNav').innerHTML='';const L=listaDocs();const fotos=L.filter(d=>d.src);
+  $('vBody').innerHTML=head(pl(L.length,'documento','documentos'),'Documentos','Facturas y documentos de la obra. Toca uno para verlo o descárgalo.')+
+  (L.length?`<div class="phead" style="margin-bottom:8px"><span></span><button class="dl" id="zipd">Descargar todo (.zip)</button></div><ul class="docs">${L.map(d=>{const fi=fotos.indexOf(d);return `<li><span class="th">${d.src?`<img loading="lazy" src="${esc(d.src)}" alt="">`:'PDF'}</span><span><b>${esc(d.t)}</b><small>${d.sem?'Semana '+d.sem:''}${d.fecha?' · '+esc(P(d.fecha).getDate()+' de '+MES[P(d.fecha).getMonth()]):''}</small></span><span class="acts">${d.src?`<button class="dl" data-i="${fi}">Ver</button>`:`<a class="dl" href="${esc(d.pdf)}" target="_blank" rel="noopener">Ver</a>`}<a class="dl" href="${esc(d.src||d.pdf)}" download="${esc(fname(d))}">Descargar</a></span></li>`}).join('')}</ul>`:'<p style="padding-bottom:64px">Todavía no hay documentos.</p>');
+  wire($('vBody'),fotos);const zb=$('zipd');if(zb)zb.onclick=()=>zipAll(zb,L,'Casa 40 - Documentos');return 'Documentos';
 }
 function proyecto(){
   $('vNav').innerHTML='';
@@ -424,7 +466,7 @@ function contratista(i){
 }
 function route(){
   const h=location.hash.slice(1);let t=null;const m=h.match(/^semana-(\d+)$/);
-  if(m&&+m[1]>=1&&+m[1]<=nSem)t=semana(+m[1]);else if(h==='avance')t=avance();else if(h==='antes')t=antes();else if(h==='proyecto')t=proyecto();else if(h==='contratistas')t=contratistas();else if(/^contratista-\d+$/.test(h)&&CONTRATISTAS[+h.split('-')[1]])t=contratista(+h.split('-')[1]);
+  if(m&&+m[1]>=1&&+m[1]<=nSem)t=semana(+m[1]);else if(h==='avance')t=avance();else if(h==='antes')t=antes();else if(h==='proyecto')t=proyecto();else if(h==='documentos')t=documentos();else if(h==='contratistas')t=contratistas();else if(/^contratista-\d+$/.test(h)&&CONTRATISTAS[+h.split('-')[1]])t=contratista(+h.split('-')[1]);
   $('home').hidden=!!t;$('view').hidden=!t;$('lb').hidden=true;
   if(t){$('vTitle').textContent=t;scrollTo(0,0)}else if(h==='indice')$('indice').scrollIntoView();else scrollTo(0,0);
 }
