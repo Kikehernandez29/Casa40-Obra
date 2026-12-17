@@ -414,7 +414,7 @@ function semana(n){
   let h=head(`${rango(n)} de ${ini(n).getFullYear()}${n===semHoy?' · esta semana':''}`,`Semana ${n}`,esc(s.resumen||'Todavía no hay registro de esta semana.'));
   if(s.jornadas||s.partidas){
     h+=`<div class="sums"><span><b>${nb}</b> ${nb===1?'bote':'botes'} de escombro</span><span><b>${(s.partidas||[]).length}</b> partidas avanzadas</span><span><b>${(s.media||[]).length}</b> fotos y videos</span></div>`;
-    h+=`<div class="cols" style="margin-top:28px"><div><h3>Día a día</h3><ul class="days">${(s.jornadas||[]).map(j=>`<li><span>${esc(j.donde)}</span><b>${esc(j.cuando)}</b>${esc(j.texto)}</li>`).join('')}</ul></div><div>`;
+    h+=`<div class="cols" style="margin-top:28px"><div><h3 style="color:#000">Día a día</h3><ul class="days">${(s.jornadas||[]).map(j=>`<li><span>${esc(j.donde)}</span><b>${esc(j.cuando)}</b>${esc(j.texto)}</li>`).join('')}</ul></div><div>`;
     if(s.partidas?.length)h+=`<h3>Partidas de la semana</h3><ul class="checks">${s.partidas.map(p=>`<li class="${p.e}">${esc(nomPartida(p.id))}<small>${p.e==='ok'?'Terminada':'En curso'}${p.nota?' · '+esc(p.nota):''}</small></li>`).join('')}</ul>`;
     h+=`<h3>Botes de escombro</h3><div class="botes"><b>${nb}</b><span>${nb===1?'bote esta semana':'botes esta semana'}</span></div>${nb?`<ul>${s.botes.map(b=>`<li>${esc(DIA[P(b.dia).getDay()]+' '+P(b.dia).getDate()+' · '+b.hora)}</li>`).join('')}</ul>`:''}</div></div>`;
   }
