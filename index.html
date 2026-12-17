@@ -136,7 +136,7 @@ h3{font-size:14px;font-weight:700;color:var(--soft);margin:0 0 16px}
 footer{background:var(--slate);color:#c3c9ce;font-size:15px}
 footer .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 footer img{height:44px;width:auto}
-#lb{position:fixed;inset:0;z-index:20;background:rgba(15,18,22,.96);display:grid;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top,0px) 10px calc(14px + env(safe-area-inset-bottom,0px))}
+#lb{touch-action:pinch-zoom;position:fixed;inset:0;z-index:20;background:rgba(15,18,22,.96);display:grid;grid-template-rows:auto 1fr auto;padding:env(safe-area-inset-top,0px) 10px calc(14px + env(safe-area-inset-bottom,0px))}
 #lb .lt{display:flex;justify-content:space-between;color:#fff}
 #lb .lt button{background:none;border:0;color:#fff;cursor:pointer;padding:14px 8px;font-size:16px}
 #lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;min-height:0}
@@ -400,6 +400,10 @@ const openLb=(g,i)=>{grp=g;gi=i;shw();$('lb').hidden=false};
 $('lbx').onclick=()=>$('lb').hidden=true;
 $('lbp').onclick=()=>{gi=(gi-1+grp.length)%grp.length;shw()};
 $('lbn').onclick=()=>{gi=(gi+1)%grp.length;shw()};
+/* Deslizar para pasar de foto. */
+let sx=null,sy=0;
+$('lb').addEventListener('touchstart',e=>{const t=e.touches[0];sx=e.touches.length===1&&(!window.visualViewport||visualViewport.scale<1.05)?t.clientX:null;sy=t.clientY},{passive:true});
+$('lb').addEventListener('touchend',e=>{if(sx===null||e.touches.length)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)$(dx<0?'lbn':'lbp').click()},{passive:true});
 addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')$('lb').hidden=true;if(e.key==='ArrowLeft')$('lbp').click();if(e.key==='ArrowRight')$('lbn').click()});
 const wire=(root,g)=>root.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>openLb(g,+b.dataset.i));
 
