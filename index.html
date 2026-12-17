@@ -480,5 +480,27 @@ addEventListener('hashchange',route);route();
 }
 </script>
 
+<script>
+/* Recarga sola si hay una versión nueva (el atajo de la pantalla de inicio guarda la anterior). */
+(function(){
+  function datos(d){
+    var x=[].filter.call(d.querySelectorAll('script:not([src])'),function(e){return e.textContent.indexOf('const SEMANAS=')>-1&&e.textContent.indexOf('const ETAPAS=')>-1;})[0];
+    return x?x.textContent.replace(/\r/g,''):'';
+  }
+  var ultima=0;
+  function revisar(){
+    if(!/^https?:/.test(location.protocol)||Date.now()-ultima<30000)return;
+    ultima=Date.now();
+    fetch(location.pathname+'?t='+ultima,{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
+      var nueva=datos(new DOMParser().parseFromString(t,'text/html')),actual=datos(document);
+      if(!nueva||!actual||nueva===actual)return;
+      try{if(Date.now()-Number(sessionStorage.getItem('recarga'))<60000)return;sessionStorage.setItem('recarga',Date.now());}catch(e){}
+      location.replace(location.pathname+'?v='+Date.now()+location.hash);
+    }).catch(function(){});
+  }
+  addEventListener('pageshow',revisar);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)revisar();});
+})();
+</script>
 </body>
 </html>
